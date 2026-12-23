@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오답노트 — 자격증 공부 도우미</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z"/><path d="M14 3v5h5M8 12h6M8 16h7"/></svg>
+        </div>
+        <span>오답노트</span>
+      </div>
+
+      <nav class="nav" aria-label="메인 메뉴">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>대시보드</span>
+        </button>
+        <button class="nav-item" data-view="all">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2Z"/></svg>
+          <span>전체 문제</span>
+        </button>
+        <button class="nav-item" data-view="review">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.34-5.66L20 7"/><path d="M20 3v4h-4"/></svg>
+          <span>복습하기</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="profile">
+          <div class="avatar">홍</div>
+          <div>
+            <strong>홍길동</strong>
+            <small>수험생</small>
+          </div>
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today"></p>
+          <h1 id="page-title">대시보드</h1>
+        </div>
+        <button class="add-button" id="open-add">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          문제 추가
+        </button>
+      </header>
+
+      <section class="stats" aria-label="학습 현황">
+        <article class="stat-card">
+          <div class="stat-icon purple">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16l-8-4-8 4V5a2 2 0 0 1 2-2Z"/></svg>
+          </div>
+          <div><p>전체 문제</p><strong id="total-count">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orange">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.34-5.66L20 7"/><path d="M20 3v4h-4"/></svg>
+          </div>
+          <div><p>복습 필요</p><strong id="review-count">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">
+            <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <div><p>오늘 복습</p><strong id="completed-count">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H7"/></svg>
+          </div>
+          <div><p>누적 회상 정답률</p><strong id="accuracy">0%</strong></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="list-panel">
+          <div class="panel-header">
+            <div>
+              <h2 id="list-title">최근 틀린 문제</h2>
+              <p id="list-subtitle">복습이 필요한 문제를 확인하세요</p>
+            </div>
+            <button class="filter-button" id="filter-button">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+              필터
+            </button>
+          </div>
+          <div class="filter-row" id="filter-row">
+            <button class="filter-chip active" data-filter="all">전체</button>
+            <button class="filter-chip" data-filter="오늘">오늘</button>
+            <button class="filter-chip" data-filter="어제">어제</button>
+          </div>
+          <div class="problem-list" id="problem-list"></div>
+        </div>
+
+        <aside class="side-panel">
+          <section class="progress-card">
+            <h2>이번 주 학습</h2>
+            <div class="week"></div>
+          </section>
+          <section class="goal-card">
+            <div class="goal-head">
+              <h2>복습 목표</h2>
+              <span id="goal-percent">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="goal-fill"></div></div>
+            <p><strong id="goal-current">0</strong> / <span id="goal-target">10</span> 문제 완료</p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="add-dialog">
+      <form method="dialog" id="problem-form">
+        <div class="dialog-head">
+          <div>
+            <p>새 오답 등록</p>
+            <h2>틀린 문제를 기록하세요</h2>
+          </div>
+          <button type="button" class="close-button" id="close-dialog" aria-label="닫기">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="form-grid">
+          <label>자격증
+            <input name="cert" value="정보처리기사" required />
+          </label>
+          <label>과목
+            <input name="subject" value="데이터베이스" required />
+          </label>
+        </div>
+        <label>문제
+          <textarea name="question" rows="3" placeholder="틀린 문제를 입력하세요" required></textarea>
+        </label>
+        <div class="form-grid">
+          <label>내 답
+            <input name="wrongAnswer" placeholder="선택한 답" required />
+          </label>
+          <label>정답
+            <input name="correctAnswer" placeholder="실제 정답" required />
+          </label>
+        </div>
+        <label>메모
+          <textarea name="memo" rows="2" placeholder="헷갈린 개념이나 풀이 방법"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button type="button" class="cancel-button" id="cancel-dialog">취소</button>
+          <button type="submit" class="save-button">문제 저장</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="review-dialog" class="review-dialog">
+      <section class="review-content">
+        <div class="dialog-head">
+          <div>
+            <p id="review-context">복습 카드</p>
+            <h2 id="review-subject"></h2>
+          </div>
+          <button type="button" class="close-button" id="close-review" aria-label="닫기">
+            <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <p class="review-question" id="review-question"></p>
+        <div class="answer-card">
+          <p>내가 적은 답</p>
+          <div id="review-wrong"></div>
+        </div>
+        <div class="answer-card correct-answer" id="correct-answer" hidden>
+          <p>정답</p>
+          <div id="review-correct"></div>
+          <p class="memo-label">풀이 메모</p>
+          <div id="review-memo"></div>
+        </div>
+        <button type="button" class="reveal-button" id="reveal-answer">정답 확인하기</button>
+        <div class="review-actions" id="review-actions" hidden>
+          <button type="button" class="again-button" id="mark-again">아직 헷갈려요</button>
+          <button type="button" class="known-button" id="mark-known">알겠어요</button>
+        </div>
+      </section>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
